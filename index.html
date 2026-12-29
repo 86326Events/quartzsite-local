@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quartzsite Local</title>
+<meta name="claude:search" content="Community website for Quartzsite, Arizona: town and county headlines, a calendar of the winter rock, gem and RV shows, a guide to desert camping permits at La Posa, a directory of places, and a morning newsletter signup. Purple desert-dusk look with a drawing of RVs and saguaros. Similar to a small-town community portal. Colors and decorations change with the season and upcoming holidays.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="News, events, a daily newsletter RV camping tips and a local guide for Quartzsite, Arizona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Quartzsite Local, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 1l8 9-3 20H11L8 10z" fill="currentColor"/><path d="M8 10h16M16 1v9l-2 20M16 10l3 20" stroke="var(--hero-bg)" stroke-width="1.5" fill="none"/></svg>
+      <span>Quartzsite <b>Local</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#news" data-nav="news">News</a>
+      <a href="#events" data-nav="events">Events</a>
+      <a href="#directory" data-nav="directory">Directory</a>
+      <a href="#camping" data-nav="camping">Camping</a>
+      <a href="#newsletter" data-nav="newsletter">Newsletter</a>
+      <a href="#submit" data-nav="submit">Submit</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+<div id="alerts"></div>
+<main id="app" tabindex="-1"><div class="wrap"><p class="muted pad">Loading Quartzsite…</p></div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Quartzsite Local</strong> is an independent community project. It is not run, endorsed or reviewed by the Town of Quartzsite. Headlines and short excerpts link to the original publishers.</p>
+    <p class="muted" id="updated"></p>
+    <p class="copy">&copy; <span class="cy">2026</span> Quartzsite Local. All rights reserved. Linked headlines belong to their publishers.</p><script>(function(){var y=new Date().getFullYear();if(y>2026)document.querySelector('.cy').textContent='2026\u2013'+y})()</script>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="season-theme.js" data-site="quartz" defer></script>
+</body>
+</html>

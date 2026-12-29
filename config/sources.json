@@ -1,0 +1,138 @@
+{
+ "timezone": "America/Phoenix",
+ "location": {
+  "lat": 33.6639,
+  "lon": -114.23,
+  "label": "Quartzsite, AZ"
+ },
+ "news": [
+  {
+   "name": "Town of Quartzsite",
+   "type": "html",
+   "url": "https://www.ci.quartzsite.az.us/newslist.php",
+   "link_pattern": "news_detail_",
+   "min_title_chars": 12,
+   "max_items": 10,
+   "category": "city",
+   "link": "https://www.ci.quartzsite.az.us/newslist.php"
+  },
+  {
+   "name": "Parker Pioneer",
+   "type": "rss",
+   "url": "https://www.havasunews.com/search/?f=rss&t=article&c=parker_pioneer/news&l=25&s=start_time&sd=desc",
+   "category": "county",
+   "link": "https://www.havasunews.com/parker_pioneer/"
+  }
+ ],
+ "alerts": [],
+ "events": [],
+ "places": {
+  "enabled": true,
+  "overpass_url": "https://overpass-api.de/api/interpreter",
+  "refresh_days": 7,
+  "bbox": [
+   33.58,
+   -114.32,
+   33.74,
+   -114.12
+  ],
+  "categories": {
+   "camping": [
+    [
+     "tourism",
+     "camp_site|caravan_site"
+    ]
+   ],
+   "rvservices": [
+    [
+     "amenity",
+     "fuel|sanitary_dump_station|water_point|car_wash"
+    ],
+    [
+     "shop",
+     "caravan|gas|car_repair|tyres"
+    ]
+   ],
+   "restaurants": [
+    [
+     "amenity",
+     "restaurant|cafe|fast_food|ice_cream|bar|pub|biergarten"
+    ],
+    [
+     "craft",
+     "winery|brewery|distillery"
+    ],
+    [
+     "shop",
+     "wine|bakery|deli|coffee"
+    ]
+   ],
+   "parks": [
+    [
+     "leisure",
+     "park|playground|dog_park|nature_reserve|garden|picnic_table"
+    ]
+   ],
+   "schools": [
+    [
+     "amenity",
+     "school|college|kindergarten|university"
+    ]
+   ],
+   "churches": [
+    [
+     "amenity",
+     "place_of_worship"
+    ]
+   ],
+   "gyms": [
+    [
+     "leisure",
+     "fitness_centre|sports_centre|swimming_pool|golf_course"
+    ]
+   ],
+   "entertainment": [
+    [
+     "tourism",
+     "museum|gallery|attraction|viewpoint"
+    ],
+    [
+     "amenity",
+     "theatre|cinema|arts_centre|nightclub"
+    ]
+   ],
+   "lodging": [
+    [
+     "tourism",
+     "hotel|motel|guest_house|hostel|apartment"
+    ]
+   ],
+   "health": [
+    [
+     "amenity",
+     "clinic|doctors|dentist|hospital|pharmacy|veterinary"
+    ]
+   ],
+   "shopping": [
+    [
+     "shop",
+     "supermarket|convenience|clothes|gift|books|hardware|doityourself|florist|jewelry|antiques|art|mall|department_store"
+    ]
+   ],
+   "services": [
+    [
+     "amenity",
+     "bank|post_office|library|townhall|police|fire_station|courthouse"
+    ],
+    [
+     "office",
+     "government|estate_agent|insurance|lawyer|accountant"
+    ],
+    [
+     "shop",
+     "hairdresser|beauty|laundry"
+    ]
+   ]
+  }
+ }
+}

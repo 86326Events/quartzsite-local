@@ -1,0 +1,103 @@
+{
+ "name": "Quartzsite Local",
+ "city": "Quartzsite, Arizona",
+ "tagline": "Everything happening in Quartzsite, delivered each morning.",
+ "github_repo": "86326Events/quartzsite-local",
+ "buttondown_username": "",
+ "city_links": [
+  {
+   "label": "Council agendas & minutes",
+   "url": "https://www.ci.quartzsite.az.us/government/town_council/agendas___minutes.php"
+  },
+  {
+   "label": "Utilities",
+   "url": "https://www.ci.quartzsite.az.us/government/departments/utilities.php"
+  },
+  {
+   "label": "Camel Express bus",
+   "url": "https://www.ci.quartzsite.az.us/government/departments/transportation.php"
+  },
+  {
+   "label": "Report a concern",
+   "url": "https://www.ci.quartzsite.az.us/citizen_request_center/index.php"
+  },
+  {
+   "label": "Town jobs",
+   "url": "https://www.ci.quartzsite.az.us/i_want_to/apply_for__obtain/employment_opportunities.php"
+  },
+  {
+   "label": "Special events",
+   "url": "https://www.ci.quartzsite.az.us/community/special_events.php"
+  },
+  {
+   "label": "Library",
+   "url": "https://www.ci.quartzsite.az.us/community/library.php"
+  },
+  {
+   "label": "Business forms & licenses",
+   "url": "https://www.ci.quartzsite.az.us/i_want_to/apply_for__obtain/applications___forms.php"
+  },
+  {
+   "label": "Chamber of Commerce",
+   "url": "https://www.qzcoc.org/"
+  },
+  {
+   "label": "Quartzsite Fire District",
+   "url": "http://quartzsitefiredistrict.org"
+  }
+ ],
+ "categories": [
+  {
+   "id": "attractions",
+   "label": "Visit & explore"
+  },
+  {
+   "id": "camping",
+   "label": "RV parks & camping"
+  },
+  {
+   "id": "rvservices",
+   "label": "Fuel & RV services"
+  },
+  {
+   "id": "restaurants",
+   "label": "Eat & drink"
+  },
+  {
+   "id": "shopping",
+   "label": "Shopping & markets"
+  },
+  {
+   "id": "services",
+   "label": "Services"
+  },
+  {
+   "id": "health",
+   "label": "Health"
+  },
+  {
+   "id": "parks",
+   "label": "Parks"
+  },
+  {
+   "id": "entertainment",
+   "label": "Entertainment"
+  },
+  {
+   "id": "gyms",
+   "label": "Fitness & rec"
+  },
+  {
+   "id": "churches",
+   "label": "Churches"
+  },
+  {
+   "id": "schools",
+   "label": "Schools"
+  },
+  {
+   "id": "lodging",
+   "label": "Hotels"
+  }
+ ]
+}

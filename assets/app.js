@@ -1,0 +1,288 @@
+/* Quartzsite Local front end. Reads the JSON files in /data that scripts/update.py keeps fresh. */
+(function () {
+  'use strict';
+  var TZ = 'America/Phoenix';
+  var D = { site: {}, news: [], events: [], places: [], weather: null, alerts: [], issues: [], status: {}, recurring: [] };
+  var ST = { evRange: '30', evCat: 'All', newsSrc: 'All', dirCat: 'all', dirQ: '' };
+  var VIEWS = ['home', 'news', 'events', 'directory', 'camping', 'newsletter', 'submit', 'about'];
+
+  var SCENE = '<svg class="scene" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="668" cy="92" r="42" fill="#f6b04d"/><path d="M0 118L70 74l60 26 90-62 74 48 66-28 98 56 120-22 90 30 84-60 66 34 92-70 86 58 74-30 130 60v88H0z" fill="#7a4a86"/><path d="M0 148l150-34 120 24 170-30 160 30 210-26 160 26 230-24v76H0z" fill="#a5586f"/><path d="M0 162q300-18 600 0t600-4v32H0z" fill="#d98f5f"/><g transform="translate(82 176) scale(0.85)" fill="none" stroke="#2c5a4c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V-88"/><path d="M0 -34H-24V-60"/><path d="M0 -26H23V-50"/></g><g transform="translate(476 170) scale(0.6)" fill="none" stroke="#2c5a4c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V-88"/><path d="M0 -34H-24V-60"/><path d="M0 -26H23V-50"/></g><g transform="translate(1112 176) scale(0.9)" fill="none" stroke="#2c5a4c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V-88"/><path d="M0 -34H-24V-60"/><path d="M0 -26H23V-50"/></g><g transform="translate(186 178)"><rect x="0" y="-58" width="128" height="46" rx="6" fill="#fbf4ea"/><path d="M128 -46h20l14 20v14h-34z" fill="#fbf4ea"/><path d="M132 -42h14l10 15h-24z" fill="#33254a"/><path d="M0 -30H162" stroke="#c8452f" stroke-width="6"/><path d="M14 -51h22v13H14zM80 -51h22v13H80z" fill="#ffd57a"/><path d="M10 -57L-26 -46V-6" stroke="#c8452f" stroke-width="4" fill="none"/><circle cx="30" cy="-10" r="10" fill="#241733"/><circle cx="130" cy="-10" r="10" fill="#241733"/></g><g transform="translate(612 176)"><rect x="0" y="-58" width="128" height="46" rx="6" fill="#fbf4ea"/><path d="M128 -46h20l14 20v14h-34z" fill="#fbf4ea"/><path d="M132 -42h14l10 15h-24z" fill="#33254a"/><path d="M0 -30H162" stroke="#1f8a8a" stroke-width="6"/><path d="M14 -51h22v13H14zM80 -51h22v13H80z" fill="#ffd57a"/><path d="M10 -57L-26 -46V-6" stroke="#1f8a8a" stroke-width="4" fill="none"/><circle cx="30" cy="-10" r="10" fill="#241733"/><circle cx="130" cy="-10" r="10" fill="#241733"/></g><g transform="translate(850 182)"><rect x="0" y="-58" width="128" height="46" rx="6" fill="#fbf4ea"/><path d="M128 -46h20l14 20v14h-34z" fill="#fbf4ea"/><path d="M132 -42h14l10 15h-24z" fill="#33254a"/><path d="M0 -30H162" stroke="#c8452f" stroke-width="6"/><path d="M14 -51h22v13H14zM80 -51h22v13H80z" fill="#ffd57a"/><path d="M10 -57L-26 -46V-6" stroke="#c8452f" stroke-width="4" fill="none"/><circle cx="30" cy="-10" r="10" fill="#241733"/><circle cx="130" cy="-10" r="10" fill="#241733"/></g><g transform="translate(410 178)"><path d="M0 -34h84l-8 -16H8z" fill="#1f8a8a"/><path d="M4 -34V0M80 -34V0" stroke="#fbf4ea" stroke-width="4"/><path d="M12 -14h60v6H12z" fill="#fbf4ea"/><path d="M20 -14l5-9 6 9zM36 -14l6-12 7 12zM55 -14l5-9 6 9z" fill="#e9c6f2"/></g></svg>';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safe(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
+
+  /* ---------- dates (all in Arizona time, which has no daylight saving) ---------- */
+  function todayISO() { return new Date().toLocaleDateString('en-CA', { timeZone: TZ }); }
+  function addDays(iso, n) { var p = iso.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10); }
+  function fmt(iso, o) { return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o)); }
+  function fmtStamp(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: TZ }); } catch (e) { return ''; } }
+  function endOf(e) { return e.end_date || e.date; }
+
+  function upcoming() { var t = todayISO(); return D.events.filter(function (e) { return endOf(e) >= t; }); }
+
+  /* ---------- pieces ---------- */
+  function subForm(id) {
+    return '<form class="sub" data-sub novalidate>' +
+      '<label class="visually" for="' + id + '" style="position:absolute;left:-999px">Email address</label>' +
+      '<input id="' + id + '" type="email" required autocomplete="email" placeholder="you@example.com">' +
+      '<button class="btn" type="submit">Subscribe free</button>' +
+      '<p class="msg" role="status"></p></form>';
+  }
+  function evRow(e) {
+    var t = todayISO(), ongoing = e.date < t;
+    var dd = ongoing ? t : e.date;
+    var meta = [e.time, e.location].filter(Boolean).map(esc).join(' · ');
+    var through = e.end_date && e.end_date !== e.date ? '<span class="pill now">Through ' + esc(fmt(e.end_date, { month: 'short', day: 'numeric' })) + '</span>' : '';
+    return '<li class="ev"><div class="d"><i>' + esc(fmt(dd, { month: 'short' })) + '</i><b>' + esc(fmt(dd, { day: 'numeric' })) + '</b></div>' +
+      '<div><h3><a href="' + esc(safe(e.url)) + '" target="_blank" rel="noopener">' + esc(e.title) + '</a></h3>' +
+      '<div class="meta">' + (meta || esc(fmt(dd, { weekday: 'long' }))) + '</div>' +
+      '<div class="meta"><span class="pill">' + esc(e.category || 'Community') + '</span>' + through + '</div></div></li>';
+  }
+  function newsCard(n) {
+    return '<article class="card"><h3><a href="' + esc(safe(n.url)) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a></h3>' +
+      (n.summary ? '<p>' + esc(n.summary) + '</p>' : '') +
+      '<div class="src"><span class="badge">' + esc(n.source) + '</span>' + (n.published ? '<span>' + esc(fmtStamp(n.published)) + '</span>' : '') + '</div></article>';
+  }
+  function placeCard(p) {
+    var cat = (D.site.categories || []).filter(function (c) { return c.id === p.category; })[0];
+    var rows = [];
+    if (p.address) rows.push(esc(p.address));
+    if (p.phone) rows.push(esc(p.phone));
+    if (p.hours) rows.push(esc(p.hours));
+    var map = '';
+    if (p.lat != null && p.lon != null) map = 'https://www.openstreetmap.org/?mlat=' + p.lat + '&mlon=' + p.lon + '#map=18/' + p.lat + '/' + p.lon;
+    else map = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent((p.address && p.address.indexOf('AZ') > -1 ? p.address : (p.address || p.name) + ', Quartzsite, AZ'));
+    if (map) rows.push('<a href="' + esc(map) + '" target="_blank" rel="noopener">View on map ↗</a>');
+    return '<article class="card place"><h3>' + '<a href="' + esc(p.website ? safe(p.website) : map) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3>' +
+      (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
+      rows.map(function (r) { return '<div class="row">' + r + '</div>'; }).join('') +
+      '<div class="src"><span class="pill">' + esc(cat ? cat.label : p.category) + '</span><span class="badge">' + esc(p.source) + '</span></div></article>';
+  }
+  function head(eyebrow, title, sub, more) {
+    return '<div class="head"><div><span class="eyebrow">' + esc(eyebrow) + '</span><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' + (more || '') + '</div>';
+  }
+  function chips(items, current, act) {
+    return '<div class="chips" role="group">' + items.map(function (i) {
+      return '<button type="button" class="chip" data-act="' + act + '" data-v="' + esc(i.v) + '" aria-pressed="' + (i.v === current) + '">' + esc(i.l) + (i.n != null ? '<small>' + i.n + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function catCounts() { var c = {}; D.places.forEach(function (p) { c[p.category] = (c[p.category] || 0) + 1; }); return c; }
+  function sources(list) { var s = {}; list.forEach(function (x) { s[x.source] = 1; }); return Object.keys(s); }
+
+  /* ---------- views ---------- */
+  function home() {
+    var t = todayISO(), up = upcoming();
+    var wk = up.filter(function (e) { return e.date <= addDays(t, 7); }).slice(0, 6);
+    var list = wk.length > 3 ? wk : up.slice(0, 6);
+    var wx = D.weather && D.weather.periods ? D.weather.periods.slice(0, 2) : [];
+    var cc = catCounts();
+    var allSources = sources(D.news.concat(D.events, D.places)).length;
+    var today = '<aside class="today" aria-label="Today in Quartzsite"><div><span class="eyebrow">Today</span><div class="date">' + esc(fmt(t, { weekday: 'long', month: 'long', day: 'numeric' })) + '</div></div>' +
+      (wx.length ? '<div class="wx">' + wx.map(function (p) { return '<div><b>' + esc(p.temp) + '°</b><span>' + esc(p.name) + ': ' + esc(p.short) + '</span></div>'; }).join('') + '</div>' : '') +
+      '<div class="counts"><div><b>' + up.length + '</b><span>upcoming events</span></div><div><b>' + D.places.length + '</b><span>places listed</span></div><div><b>' + allSources + '</b><span>sources watched</span></div></div></aside>';
+    var hero = '<section class="hero"><div class="wrap"><div><span class="eyebrow">Free daily newsletter</span><h1>Quartzsite, every morning.</h1>' +
+      '<p class="lede">Local news, this week\'s events and a guide to the town, in one email before breakfast. For year-round residents and winter visitors.</p>' +
+      subForm('sub-hero') + '<ul class="trust"><li>Free</li><li>Sent at 6 AM</li><li>Unsubscribe anytime</li></ul></div>' + today + '</div>' + SCENE + '</section>';
+
+    var events = '<section class="block"><div class="wrap">' + head('Calendar', 'Coming up in Quartzsite', 'Rock shows, swap meets, RV gatherings and town events.', '<a class="more" href="#events">All events</a>') +
+      (list.length ? '<ul class="evlist">' + list.map(evRow).join('') + '</ul>' : '<p class="muted">No events listed yet. Add one on the <a href="#submit">submit page</a>.</p>') + '</div></section>';
+
+    var n = D.news.slice(0, 5);
+    var news = '<section class="block"><div class="wrap">' + head('Headlines', 'Around town', 'Headlines from the town and the county paper. Each headline opens at the source.', '<a class="more" href="#news">All news</a>') +
+      (n.length ? '<div class="lead-grid">' + n.map(newsCard).join('') + '</div>' : '<p class="muted">News appears here after the first automatic update.</p>') + '</div></section>';
+
+    var cats = (D.site.categories || []).map(function (c) {
+      return '<button class="cat" data-act="goto-cat" data-v="' + esc(c.id) + '"><b>' + (cc[c.id] || 0) + '</b><span>' + esc(c.label) + '</span></button>';
+    }).join('');
+    var explore = '<section class="block"><div class="wrap">' + head('Directory', 'Explore by category', 'RV parks, food, services and more, refreshed weekly.', '<a class="more" href="#directory">Open directory</a>') + '<div class="cats">' + cats + '</div></div></section>';
+
+    var links = (D.site.city_links || []).map(function (l) { return '<li><a href="' + esc(safe(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a></li>'; }).join('');
+    var newcomer = '<section class="block"><div class="wrap two"><div>' + head('New in town', 'Welcome to Quartzsite', 'Quick links to the town services people ask about most. These go to official town and local sites.') + '<ul class="links">' + links + '</ul></div>' +
+      '<div>' + head('Questions', 'Quick answers') + faq() + '</div></div></section>';
+
+    var feat = D.places.filter(function (p) { return p.featured; });
+    var visit = feat.length ? '<section class="block"><div class="wrap">' + head('Visit', 'Places to visit', 'A camel driver’s tomb, a stage station, desert gardens and palm trees in a canyon.', '<a class="more" href="#directory">All places</a>') + '<div class="grid">' + feat.map(placeCard).join('') + '</div></div></section>' : '';
+    var cta = '<section class="block"><div class="wrap"><div class="cta"><h2>Never miss what is happening</h2><p>One short email each morning with the headlines, the weather and the week ahead.</p>' + subForm('sub-foot') + '</div></div></section>';
+    return hero + events + campTeaser() + visit + news + explore + newcomer + cta;
+  }
+
+  /* ---------- camping ---------- */
+  var BLM = 'https://www.blm.gov/visit/la-posa-long-term-visitor-area';
+  function feeTiles() {
+    return '<div class="fees">' + [['$180', 'Whole season', 'Long-term permit, good any time from September 15 to April 15.'], ['$40', '14 days in a row', 'Short-visit permit. Renew it as often as you like during the season.'], ['$15', 'A night in summer', 'April 16 to September 14, per vehicle. Day use is $10.']].map(function (f) {
+      return '<div><b>' + f[0] + '</b><strong>' + f[1] + '</strong><span>' + f[2] + '</span></div>'; }).join('') + '</div>';
+  }
+  function campTeaser() {
+    return '<section class="block"><div class="wrap">' + head('Camping', 'What it costs to camp at La Posa', 'The Long-Term Visitor Area is federal desert land just south of town, set aside for long winter stays.', '<a class="more" href="#camping">Camping guide</a>') + feeTiles() + '</div></section>';
+  }
+  function camping() {
+    var ps = D.places.filter(function (p) { return p.category === 'camping' || p.category === 'rvservices'; });
+    function ul(x) { return '<ul class="ticks">' + x.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>'; }
+    return '<section class="block"><div class="wrap">' + head('Camping', 'RV and desert camping guide', 'The basics for a first winter in Quartzsite.', '<a class="btn ghost" href="' + BLM + '" target="_blank" rel="noopener">Official BLM page</a>') + feeTiles() +
+      '<p class="note" style="margin-top:1rem">Fees are from the BLM page as of December 24, 2026. BLM has proposed raising them, so check before you travel: Yuma Field Office, 928-317-3200.</p></div></section>' +
+      '<section class="block"><div class="wrap two"><div><h2>Three ways to camp</h2>' + ul(['<b>Long-Term Visitor Area (LTVA).</b> La Posa North, South, West and Tyson Wash line US 95 south of town. You need a permit in season.', '<b>Short-term BLM land.</b> Other public desert around town allows camping for up to 14 days in a 28-day period. Follow the posted signs for each area.', '<b>Private RV parks.</b> Hookups, showers and laundry. January fills early, so reserve ahead.']) + '</div>' +
+      '<div><h2>What you’ll find at La Posa</h2>' + ul(['Vault toilets, water faucets and trash service', 'A dump station with water, and a dry dump station', 'A dance floor and a ramada for gatherings', 'No hookups at your site, so bring power and tank capacity']) + '</div></div></section>' +
+      '<section class="block"><div class="wrap two"><div><h2>Before you set up</h2>' + ul(['Stay out of washes. They can flood from rain falling miles away.', 'Desert nights get cold in January, even after a warm afternoon.', 'Pull in awnings when the wind picks up.', 'Check fire rules with BLM before lighting a campfire.']) + '</div>' +
+      '<div><h2>Useful numbers</h2>' + ul(['Emergency: <b>911</b>', 'BLM Yuma Field Office: <b>928-317-3200</b>', 'Chamber visitor center: <b>928-927-5200</b>', 'Town Hall and Camel Express: <b>928-927-4333</b>', 'Road conditions: <a href="https://az511.gov" target="_blank" rel="noopener">az511.gov</a>']) + '</div></div></section>' +
+      '<section class="block"><div class="wrap">' + head('Directory', 'RV parks and services', 'Listings grow as the directory refreshes from OpenStreetMap.') + '<div class="grid">' + ps.map(placeCard).join('') + '</div></div></section>';
+  }
+
+  function faq() {
+    var q = [
+      ['What is Quartzsite Local?', 'A free guide to Quartzsite, Arizona that collects news, events and local listings in one place. It is independent and is not run by the town.'],
+      ['Where does the information come from?', 'The Town of Quartzsite website, the Parker Pioneer (headline and link only), show organizers, the chamber, the National Weather Service, OpenStreetMap and submissions from neighbors. It refreshes automatically every few hours.'],
+      ['How do I add an event or a business?', 'Use the Submit page. Submissions are checked by a person before they appear, usually within a day.'],
+      ['Does the site track me?', 'The site sets no tracking cookies and has no accounts. The newsletter is delivered by a separate email service that only receives the address you give it.'],
+      ['A listing is wrong. How do I fix it?', 'Many directory entries come from OpenStreetMap. Send a correction on the Submit page and we will fix it at the source.']
+    ];
+    return q.map(function (x) { return '<details class="faq"><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('');
+  }
+
+  function news() {
+    var srcs = ['All'].concat(sources(D.news));
+    var items = D.news.filter(function (n) { return ST.newsSrc === 'All' || n.source === ST.newsSrc; });
+    return '<section class="block"><div class="wrap">' + head('News', 'Local news', 'Headlines gathered from the town and the county paper. Tap a headline to read the full story at the source.') +
+      chips(srcs.map(function (s) { return { v: s, l: s }; }), ST.newsSrc, 'news-src') +
+      (items.length ? '<div class="grid">' + items.map(newsCard).join('') + '</div>' : '<p class="muted">Nothing here yet.</p>') + '</div></section>';
+  }
+
+  function events() {
+    var t = todayISO(), up = upcoming();
+    var cats = ['All'].concat(Object.keys(up.reduce(function (a, e) { a[e.category || 'Community'] = 1; return a; }, {})).sort());
+    var lim = ST.evRange === '7' ? addDays(t, 7) : ST.evRange === '30' ? addDays(t, 30) : '9999-12-31';
+    var items = up.filter(function (e) { return e.date <= lim && (ST.evCat === 'All' || (e.category || 'Community') === ST.evCat); });
+    var out = '', last = '';
+    items.forEach(function (e) {
+      var k = e.date < t ? t : e.date;
+      if (k !== last) { out += (last ? '</ul>' : '') + '<h3 class="day-h">' + esc(k === t ? 'Today · ' + fmt(k, { weekday: 'long', month: 'short', day: 'numeric' }) : fmt(k, { weekday: 'long', month: 'long', day: 'numeric' })) + '</h3><ul class="evlist">'; last = k; }
+      out += evRow(e);
+    });
+    if (last) out += '</ul>';
+    var rec = (D.recurring || []).map(function (r) { return '<li class="ev"><div class="d"><i>Every</i><b>↻</b></div><div><h3>' + esc(r.title) + '</h3><div class="meta">' + [r.when, r.time, r.location].filter(Boolean).map(esc).join(' · ') + '</div><div class="meta">' + esc(r.note || '') + '</div></div></li>'; }).join('');
+    return '<section class="block"><div class="wrap">' + head('Calendar', 'Events', 'Shows, swap meets, gatherings and neighbor submissions.', '<a class="btn ghost" href="#submit">Add an event</a>') +
+      chips([{ v: '7', l: 'Next 7 days' }, { v: '30', l: 'Next 30 days' }, { v: 'all', l: 'All upcoming' }], ST.evRange, 'ev-range') +
+      chips(cats.map(function (c) { return { v: c, l: c }; }), ST.evCat, 'ev-cat') +
+      (out || '<p class="muted">No events in this range.</p>') +
+      (rec ? '<h3 class="day-h" style="margin-top:2rem">Regular happenings</h3><ul class="evlist">' + rec + '</ul>' : '') + '</div></section>';
+  }
+
+  function dirItems() {
+    var q = ST.dirQ.trim().toLowerCase();
+    return D.places.filter(function (p) {
+      return (ST.dirCat === 'all' || p.category === ST.dirCat) && (!q || (p.name + ' ' + (p.address || '') + ' ' + (p.description || '')).toLowerCase().indexOf(q) > -1);
+    });
+  }
+  function dirList() {
+    var items = dirItems();
+    return items.length ? '<div class="grid">' + items.slice(0, 120).map(placeCard).join('') + '</div>' + (items.length > 120 ? '<p class="muted small" style="margin-top:1rem">Showing 120 of ' + items.length + '. Narrow it with a category or search.</p>' : '') : '<p class="muted">No matches. Try a different category or search.</p>';
+  }
+  function directory() {
+    var cc = catCounts();
+    var cs = [{ v: 'all', l: 'All', n: D.places.length }].concat((D.site.categories || []).filter(function (c) { return cc[c.id]; }).map(function (c) { return { v: c.id, l: c.label, n: cc[c.id] }; }));
+    return '<section class="block"><div class="wrap">' + head('Directory', 'Places in Quartzsite', 'Curated listings, community submissions and OpenStreetMap data.', '<a class="btn ghost" href="#submit">List a place</a>') +
+      '<label for="dir-q" style="position:absolute;left:-999px">Search places</label><input id="dir-q" class="search" type="search" placeholder="Search by name or street" value="' + esc(ST.dirQ) + '">' +
+      chips(cs, ST.dirCat, 'dir-cat') + '<div id="dir-list">' + dirList() + '</div></div></section>';
+  }
+
+  function issueView(date) {
+    var i = D.issues.filter(function (x) { return x.date === date; })[0];
+    if (!i) return '<section class="block"><div class="wrap"><p>That issue was not found. <a href="#newsletter">Back to the archive</a></p></div></section>';
+    return '<section class="block"><div class="wrap"><a href="#newsletter" class="small">← All issues</a><div class="head" style="margin-top:1rem"><div><span class="eyebrow">' + esc(fmt(i.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) + '</span><h2>' + esc(i.subject) + '</h2></div></div><div class="issue-body">' +
+      (i.weather ? '<p><strong>Weather.</strong> ' + esc(i.weather) + '</p>' : '') +
+      (i.alerts && i.alerts.length ? '<p>' + i.alerts.map(function (a) { return '<strong>Alert:</strong> <a href="' + esc(safe(a.url)) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a>'; }).join('<br>') + '</p>' : '') +
+      '<div><h3>In the news</h3><ul>' + i.news.map(function (n) { return '<li><a href="' + esc(safe(n.url)) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a> <span class="muted">(' + esc(n.source) + ')</span></li>'; }).join('') + '</ul></div>' +
+      '<div><h3>This week</h3><ul>' + i.events.map(function (e) { return '<li><strong>' + esc(fmt(e.date, { weekday: 'short', month: 'short', day: 'numeric' })) + '</strong> <a href="' + esc(safe(e.url)) + '" target="_blank" rel="noopener">' + esc(e.title) + '</a>' + ([e.time, e.location].filter(Boolean).length ? ' <span class="muted">· ' + [e.time, e.location].filter(Boolean).map(esc).join(' · ') + '</span>' : '') + '</li>'; }).join('') + '</ul></div></div></div></section>';
+  }
+  function newsletter() {
+    var past = D.issues.map(function (i) { return '<li><a href="#issue-' + esc(i.date) + '"><span>' + esc(i.subject) + '</span></a></li>'; }).join('');
+    return '<section class="block"><div class="wrap two"><div>' + head('Newsletter', 'The morning email', 'Headlines, weather and the week ahead. Built and sent automatically at 6 AM Arizona time.') + subForm('sub-nl') + '</div>' +
+      '<div>' + head('Archive', 'Past issues') + (past ? '<ul class="links">' + past + '</ul>' : '<p class="muted">The first issue appears after the next automatic run.</p>') + '</div></div></section>';
+  }
+
+  function ghLink(t) { var r = D.site.github_repo; return r ? 'https://github.com/' + r + '/issues/new?template=' + t : ''; }
+  function submit() {
+    var ok = !!D.site.github_repo;
+    function card(title, text, tpl, label) {
+      var u = ghLink(tpl);
+      return '<div class="card"><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p><div><a class="btn' + (u ? '' : '" aria-disabled="true') + '" ' + (u ? 'href="' + esc(u) + '" target="_blank" rel="noopener"' : 'href="#submit"') + '>' + esc(label) + '</a></div></div>';
+    }
+    return '<section class="block"><div class="wrap">' + head('Submit', 'Add to Quartzsite Local', 'A person checks every submission, then it publishes automatically within a few hours.') +
+      (ok ? '' : '<p class="note" style="margin-bottom:1rem">Submission forms switch on when the site owner adds the GitHub repository name to <code>site/site.json</code> (README, step 3).</p>') +
+      '<div class="grid">' + card('Add an event', 'Fundraisers, classes, markets, meetings. Free to post.', 'submit-event.yml', 'Submit an event') +
+      card('List a business or place', 'Add a shop, service, park or venue to the directory.', 'submit-listing.yml', 'Submit a listing') +
+      card('Report a correction', 'Wrong hours, an old phone number or a closed business.', 'correction.yml', 'Send a correction') + '</div></div></section>';
+  }
+
+  function about() {
+    var s = D.status && D.status.sources ? D.status.sources : {};
+    var rows = Object.keys(s).map(function (k) { var v = s[k]; return '<tr><td>' + esc(k) + '</td><td>' + (v.ok ? 'OK' : 'Failed') + '</td><td>' + esc(v.count) + '</td></tr>'; }).join('');
+    return '<section class="block"><div class="wrap"><div class="issue-body">' + head('About', 'How Quartzsite Local works') +
+      '<p>A scheduled job runs every few hours. It reads headlines from the Town of Quartzsite website and the Parker Pioneer, the National Weather Service forecast and alerts, and OpenStreetMap places. Show and event dates are entered by hand from organizer and chamber listings. Approved neighbor submissions are added to the same data, and a morning newsletter is assembled from the result.</p>' +
+      '<p>Only headlines, short excerpts and links are stored. Full stories stay with their publishers. Event times and details can change, so confirm with the organizer before you go.</p>' +
+      '<p class="note">Quartzsite Local is independent. It is not operated or endorsed by the Town of Quartzsite.</p>' +
+      (rows ? '<div><h3>Source status</h3><div class="table-wrap"><table class="status"><thead><tr><th>Source</th><th>State</th><th>Items</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' : '') +
+      '</div></div></section>';
+  }
+
+  /* ---------- chrome ---------- */
+  function renderAlerts() {
+    var a = (D.alerts || []).slice(0, 2);
+    $('#alerts').innerHTML = a.length ? '<div class="alert"><div class="wrap"><span class="tag">Alert</span>' + a.map(function (x) { return '<a href="' + esc(safe(x.url)) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>'; }).join(' ') + '</div></div>' : '';
+  }
+  function renderFooter() {
+    var u = D.status && D.status.updated;
+    $('#updated').textContent = u ? 'Data last refreshed ' + new Date(u).toLocaleString('en-US', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }) + ' (Arizona time).' : 'Data refreshes automatically once the site is deployed.';
+  }
+  var lastHash = null;
+  function route() {
+    var h = (location.hash || '#home').slice(1), html;
+    var nav = h;
+    if (h.indexOf('issue-') === 0) { html = issueView(h.slice(6)); nav = 'newsletter'; }
+    else if (VIEWS.indexOf(h) === -1) { h = 'home'; nav = 'home'; html = home(); }
+    else { html = { home: home, news: news, events: events, directory: directory, camping: camping, newsletter: newsletter, submit: submit, about: about }[h](); }
+    $('#app').innerHTML = html;
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (lastHash !== location.hash) { window.scrollTo(0, 0); lastHash = location.hash; }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var a = b.dataset.act, v = b.dataset.v;
+    if (a === 'ev-range') ST.evRange = v;
+    else if (a === 'ev-cat') ST.evCat = v;
+    else if (a === 'news-src') ST.newsSrc = v;
+    else if (a === 'dir-cat') ST.dirCat = v;
+    else if (a === 'goto-cat') { ST.dirCat = v; ST.dirQ = ''; location.hash = '#directory'; return; }
+    route();
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'dir-q') { ST.dirQ = e.target.value; $('#dir-list').innerHTML = dirList(); }
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest('form[data-sub]'); if (!f) return;
+    e.preventDefault();
+    var input = f.querySelector('input[type=email]'), msg = f.querySelector('.msg'), u = D.site.buttondown_username;
+    if (!input.value || input.value.indexOf('@') < 1) { msg.textContent = 'Enter a valid email address.'; return; }
+    if (!u) { msg.textContent = 'Signups open once the site owner adds a Buttondown username (README, step 3).'; return; }
+    var g = document.createElement('form'); g.method = 'post'; g.target = '_blank';
+    g.action = 'https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(u);
+    var i = document.createElement('input'); i.type = 'hidden'; i.name = 'email'; i.value = input.value.trim();
+    g.appendChild(i); document.body.appendChild(g); g.submit(); g.remove();
+    msg.textContent = 'Almost done. Check your inbox to confirm.';
+  });
+  window.addEventListener('hashchange', route);
+
+  /* ---------- boot ---------- */
+  function load(name, fallback, base) {
+    return fetch((base || 'data/') + name + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : fallback; }).catch(function () { return fallback; });
+  }
+  Promise.all([
+    load('../site', {}, 'data/'), load('news', []), load('events', []), load('places', []), load('weather', null),
+    load('alerts', []), load('issues', []), load('status', {}), load('recurring', [])
+  ]).then(function (r) {
+    D.site = r[0]; D.news = r[1]; D.events = r[2]; D.places = r[3]; D.weather = r[4]; D.alerts = r[5]; D.issues = r[6]; D.status = r[7]; D.recurring = r[8];
+    renderAlerts(); renderFooter(); route();
+  });
+})();
