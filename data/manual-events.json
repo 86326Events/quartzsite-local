@@ -48,6 +48,18 @@
   "description": "Published listings differ on a January 1 or 2 opening. Call 520-360-7718 to confirm."
  },
  {
+  "id": "manual-qia-craft-fair-and-swap-meet-2027-01-02",
+  "title": "QIA Craft Fair and Swap Meet",
+  "date": "2027-01-02",
+  "end_date": null,
+  "time": "",
+  "location": "QIA, 235 E Ironwood St",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Shows & swap meets",
+  "description": ""
+ },
+ {
   "id": "manual-05",
   "title": "Women's Rubber Tramp Rendezvous",
   "date": "2027-01-06",
@@ -60,6 +72,18 @@
   "description": "Gathering for women living and traveling in vehicles."
  },
  {
+  "id": "manual-camelpalooza-historical-presentations-an-2027-01-08",
+  "title": "Camelpalooza historical presentations and fireside chat",
+  "date": "2027-01-08",
+  "end_date": null,
+  "time": "",
+  "location": "Confirm time and place with the chamber, 928-927-5200",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
+ },
+ {
   "id": "manual-06",
   "title": "Rubber Tramp Rendezvous",
   "date": "2027-01-09",
@@ -70,6 +94,30 @@
   "source": "DesertUSA",
   "category": "RV & camping",
   "description": "Gathering for people living and traveling in vans, cars and RVs."
+ },
+ {
+  "id": "manual-hi-jolly-daze-parade-2027-01-09",
+  "title": "Hi Jolly Daze Parade",
+  "date": "2027-01-09",
+  "end_date": null,
+  "time": "",
+  "location": "Confirm time and place with the chamber, 928-927-5200",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
+ },
+ {
+  "id": "manual-camelpalooza-2027-01-09",
+  "title": "Camelpalooza",
+  "date": "2027-01-09",
+  "end_date": null,
+  "time": "",
+  "location": "Confirm time and place with the chamber, 928-927-5200",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
  },
  {
   "id": "manual-07",
@@ -94,6 +142,18 @@
   "source": "Tyson Wells",
   "category": "Shows & swap meets",
   "description": "Ten-day outdoor market during RV show week."
+ },
+ {
+  "id": "manual-senior-center-craft-fair-2027-01-16",
+  "title": "Senior Center Craft Fair",
+  "date": "2027-01-16",
+  "end_date": null,
+  "time": "",
+  "location": "Senior Center, 40 S Moon Mountain Ave",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
  },
  {
   "id": "manual-09",
@@ -144,6 +204,30 @@
   "description": "Confirm hours with the chamber, 928-927-5200."
  },
  {
+  "id": "manual-chili-cookoff-2027-02-06",
+  "title": "Chili Cookoff",
+  "date": "2027-02-06",
+  "end_date": null,
+  "time": "",
+  "location": "Tyson Wells",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
+ },
+ {
+  "id": "manual-qia-craft-fair-and-swap-meet-2027-02-06",
+  "title": "QIA Craft Fair and Swap Meet",
+  "date": "2027-02-06",
+  "end_date": null,
+  "time": "",
+  "location": "QIA, 235 E Ironwood St",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Shows & swap meets",
+  "description": ""
+ },
+ {
   "id": "manual-13",
   "title": "Quartzsite Gold, Treasure & Craft Show",
   "date": "2027-02-12",
@@ -154,6 +238,18 @@
   "source": "DesertUSA",
   "category": "Shows & swap meets",
   "description": "Contact the organizer for hours, 928-662-7000."
+ },
+ {
+  "id": "manual-senior-center-craft-fair-2027-02-20",
+  "title": "Senior Center Craft Fair",
+  "date": "2027-02-20",
+  "end_date": null,
+  "time": "",
+  "location": "Senior Center, 40 S Moon Mountain Ave",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
  },
  {
   "id": "manual-14",
@@ -168,6 +264,18 @@
   "description": "Hosted by the Quartzsite Historical Society."
  },
  {
+  "id": "manual-qia-craft-fair-and-swap-meet-2027-03-06",
+  "title": "QIA Craft Fair and Swap Meet",
+  "date": "2027-03-06",
+  "end_date": null,
+  "time": "",
+  "location": "QIA, 235 E Ironwood St",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Shows & swap meets",
+  "description": ""
+ },
+ {
   "id": "manual-15",
   "title": "Buck Connors Western Days",
   "date": "2027-03-19",
@@ -178,5 +286,17 @@
   "source": "DesertUSA",
   "category": "Community",
   "description": "Two-day western heritage weekend."
+ },
+ {
+  "id": "manual-senior-center-craft-fair-2027-03-20",
+  "title": "Senior Center Craft Fair",
+  "date": "2027-03-20",
+  "end_date": null,
+  "time": "",
+  "location": "Senior Center, 40 S Moon Mountain Ave",
+  "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806",
+  "source": "Chamber of Commerce",
+  "category": "Community",
+  "description": ""
  }
 ]
