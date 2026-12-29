@@ -12,18 +12,6 @@
   "description": "Daily seasonal market. Phone 928-927-6364."
  },
  {
-  "id": "manual-02",
-  "title": "Tyson Wells Rock & Gem Show",
-  "date": "2027-01-01",
-  "end_date": "2027-01-10",
-  "time": "9:00 AM – 5:00 PM",
-  "location": "100 W. Kuehn St",
-  "url": "https://tysonwells.com/",
-  "source": "Tyson Wells",
-  "category": "Shows & swap meets",
-  "description": "Ten days of rocks, gems and jewelry. Phone 928-927-6364."
- },
- {
   "id": "manual-03",
   "title": "Desert Gardens International Rock, Gem & Mineral Show",
   "date": "2027-01-01",
@@ -34,6 +22,18 @@
   "source": "DesertUSA",
   "category": "Shows & swap meets",
   "description": "Free admission and parking. Phone 623-606-0053."
+ },
+ {
+  "id": "manual-02",
+  "title": "Tyson Wells Rock & Gem Show",
+  "date": "2027-01-01",
+  "end_date": "2027-01-10",
+  "time": "9:00 AM – 5:00 PM",
+  "location": "100 W. Kuehn St",
+  "url": "https://tysonwells.com/",
+  "source": "Tyson Wells",
+  "category": "Shows & swap meets",
+  "description": "Ten days of rocks, gems and jewelry. Phone 928-927-6364."
  },
  {
   "id": "manual-04",
