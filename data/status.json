@@ -4,31 +4,31 @@
    "ok": true,
    "count": 10,
    "error": "",
-   "at": "2026-12-29T18:42-07:00"
+   "at": "2026-12-29T21:30-07:00"
   },
   "news:Parker Pioneer": {
-   "ok": false,
-   "count": 0,
-   "error": "429 Client Error: Too Many Requests for url: https://www.havasunews.com/search/?f=rss&t=article&c=parker_pioneer/news&l=25&s=start_time&sd=desc",
-   "at": "2026-12-29T18:42-07:00"
+   "ok": true,
+   "count": 25,
+   "error": "",
+   "at": "2026-12-29T21:30-07:00"
   },
   "alerts:NWS": {
    "ok": true,
    "count": 0,
    "error": "",
-   "at": "2026-12-29T18:42-07:00"
+   "at": "2026-12-29T21:30-07:00"
   },
   "weather:NWS": {
    "ok": true,
    "count": 8,
    "error": "",
-   "at": "2026-12-29T18:42-07:00"
+   "at": "2026-12-29T21:30-07:00"
   },
   "submissions:GitHub": {
    "ok": true,
    "count": 0,
    "error": "",
-   "at": "2026-12-29T18:42-07:00"
+   "at": "2026-12-29T21:30-07:00"
   },
   "places:OpenStreetMap": {
    "ok": true,
@@ -37,5 +37,5 @@
    "at": "2026-12-29T15:20-07:00"
   }
  },
- "updated": "2026-12-29T18:42-07:00"
+ "updated": "2026-12-29T21:30-07:00"
 }
