@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30T09:23-07:00",
+ "updated": "2026-12-30T12:28-07:00",
  "periods": [
   {
-   "name": "Today",
+   "name": "This Afternoon",
    "temp": 69,
    "unit": "F",
-   "short": "Mostly Cloudy",
-   "wind": "S 5 to 10 mph",
+   "short": "Partly Sunny",
+   "wind": "S 10 mph",
    "isDaytime": true
   },
   {
@@ -19,33 +19,33 @@
   },
   {
    "name": "Thursday",
-   "temp": 71,
+   "temp": 70,
    "unit": "F",
    "short": "Partly Sunny",
-   "wind": "SSE 5 to 10 mph",
+   "wind": "S 5 to 10 mph",
    "isDaytime": true
   },
   {
    "name": "Thursday Night",
-   "temp": 49,
+   "temp": 50,
    "unit": "F",
    "short": "Partly Cloudy",
-   "wind": "SSE 5 to 10 mph",
+   "wind": "SE 10 mph",
    "isDaytime": false
   },
   {
    "name": "New Year's Day",
-   "temp": 69,
+   "temp": 70,
    "unit": "F",
-   "short": "Patchy Blowing Dust",
-   "wind": "SE 10 to 30 mph",
+   "short": "Showers And Thunderstorms",
+   "wind": "SE 15 to 30 mph",
    "isDaytime": true
   },
   {
    "name": "Friday Night",
-   "temp": 47,
+   "temp": 48,
    "unit": "F",
-   "short": "Patchy Blowing Dust",
+   "short": "Showers And Thunderstorms",
    "wind": "S 15 to 30 mph",
    "isDaytime": false
   },
@@ -62,7 +62,7 @@
    "temp": 41,
    "unit": "F",
    "short": "Mostly Clear",
-   "wind": "S 5 to 10 mph",
+   "wind": "SSW 0 to 10 mph",
    "isDaytime": false
   }
  ]
