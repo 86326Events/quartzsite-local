@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31T06:59-07:00",
+ "updated": "2026-12-31T09:23-07:00",
  "periods": [
   {
    "name": "Today",
    "temp": 70,
    "unit": "F",
-   "short": "Partly Sunny",
+   "short": "Mostly Sunny",
    "wind": "S 5 to 10 mph",
    "isDaytime": true
   },
   {
    "name": "Tonight",
-   "temp": 49,
+   "temp": 48,
    "unit": "F",
    "short": "Mostly Clear",
    "wind": "SSE 5 to 10 mph",
@@ -19,15 +19,15 @@
   },
   {
    "name": "New Year's Day",
-   "temp": 71,
+   "temp": 72,
    "unit": "F",
-   "short": "Mostly Sunny then Areas Of Blowing Dust",
+   "short": "Sunny then Areas Of Blowing Dust",
    "wind": "SE 10 to 30 mph",
    "isDaytime": true
   },
   {
    "name": "Friday Night",
-   "temp": 49,
+   "temp": 50,
    "unit": "F",
    "short": "Areas Of Blowing Dust",
    "wind": "S 15 to 30 mph",
@@ -35,7 +35,7 @@
   },
   {
    "name": "Saturday",
-   "temp": 63,
+   "temp": 64,
    "unit": "F",
    "short": "Mostly Sunny",
    "wind": "SW 10 to 20 mph",
@@ -62,7 +62,7 @@
    "temp": 42,
    "unit": "F",
    "short": "Partly Cloudy",
-   "wind": "SSE 5 mph",
+   "wind": "SSE 0 to 5 mph",
    "isDaytime": false
   }
  ]
