@@ -1,16 +1,8 @@
 {
- "updated": "2026-12-31T03:23-07:00",
+ "updated": "2026-12-31T06:37-07:00",
  "periods": [
   {
-   "name": "Overnight",
-   "temp": 48,
-   "unit": "F",
-   "short": "Mostly Cloudy",
-   "wind": "S 5 mph",
-   "isDaytime": false
-  },
-  {
-   "name": "Thursday",
+   "name": "Today",
    "temp": 70,
    "unit": "F",
    "short": "Partly Sunny",
@@ -18,7 +10,7 @@
    "isDaytime": true
   },
   {
-   "name": "Thursday Night",
+   "name": "Tonight",
    "temp": 49,
    "unit": "F",
    "short": "Mostly Clear",
@@ -64,6 +56,14 @@
    "short": "Sunny",
    "wind": "S 0 to 5 mph",
    "isDaytime": true
+  },
+  {
+   "name": "Sunday Night",
+   "temp": 42,
+   "unit": "F",
+   "short": "Partly Cloudy",
+   "wind": "SSE 5 mph",
+   "isDaytime": false
   }
  ]
 }
