@@ -1,17 +1,17 @@
 {
- "updated": "2027-01-01T09:22-07:00",
+ "updated": "2027-01-01T12:21-07:00",
  "periods": [
   {
    "name": "New Year's Day",
    "temp": 72,
    "unit": "F",
-   "short": "Sunny then Areas Of Blowing Dust",
-   "wind": "SSE 15 to 30 mph",
+   "short": "Areas Of Blowing Dust",
+   "wind": "SSE 20 to 30 mph",
    "isDaytime": true
   },
   {
    "name": "Tonight",
-   "temp": 50,
+   "temp": 49,
    "unit": "F",
    "short": "Areas Of Blowing Dust then Patchy Blowing Dust",
    "wind": "S 15 to 35 mph",
@@ -19,9 +19,9 @@
   },
   {
    "name": "Saturday",
-   "temp": 65,
+   "temp": 64,
    "unit": "F",
-   "short": "Chance Rain Showers then Mostly Sunny",
+   "short": "Mostly Sunny",
    "wind": "SW 10 to 20 mph",
    "isDaytime": true
   },
@@ -37,13 +37,13 @@
    "name": "Sunday",
    "temp": 62,
    "unit": "F",
-   "short": "Sunny",
+   "short": "Mostly Sunny",
    "wind": "S 5 to 10 mph",
    "isDaytime": true
   },
   {
    "name": "Sunday Night",
-   "temp": 42,
+   "temp": 41,
    "unit": "F",
    "short": "Partly Cloudy",
    "wind": "SSE 5 mph",
@@ -54,7 +54,7 @@
    "temp": 63,
    "unit": "F",
    "short": "Mostly Sunny",
-   "wind": "NNE 0 to 5 mph",
+   "wind": "SSW 0 to 5 mph",
    "isDaytime": true
   },
   {

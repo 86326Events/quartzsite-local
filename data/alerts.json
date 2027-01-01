@@ -1,12 +1,12 @@
 [
  {
-  "title": "Flood Watch issued December 31 at 11:18PM PST until January 2 at 7:00AM PST by NWS Phoenix AZ",
+  "title": "High Wind Warning issued January 1 at 11:59AM MST until January 1 at 11:00PM MST by NWS Phoenix AZ",
   "url": "https://forecast.weather.gov/MapClick.php?lat=33.6639&lon=-114.23",
   "source": "National Weather Service",
   "severity": "severe"
  },
  {
-  "title": "High Wind Warning issued January 1 at 12:15AM MST until January 1 at 11:00PM MST by NWS Phoenix AZ",
+  "title": "Flood Watch issued January 1 at 10:51AM PST until January 2 at 7:00AM PST by NWS Phoenix AZ",
   "url": "https://forecast.weather.gov/MapClick.php?lat=33.6639&lon=-114.23",
   "source": "National Weather Service",
   "severity": "severe"
