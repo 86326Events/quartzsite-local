@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T12:21-07:00",
+ "updated": "2027-01-01T15:10-07:00",
  "periods": [
   {
    "name": "New Year's Day",
    "temp": 72,
    "unit": "F",
    "short": "Areas Of Blowing Dust",
-   "wind": "SSE 20 to 30 mph",
+   "wind": "SSE 25 to 30 mph",
    "isDaytime": true
   },
   {
