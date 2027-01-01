@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31T21:32-07:00",
+ "updated": "2027-01-01T00:48-07:00",
  "periods": [
   {
-   "name": "Tonight",
+   "name": "Overnight",
    "temp": 48,
    "unit": "F",
    "short": "Mostly Clear",
-   "wind": "SSE 5 to 10 mph",
+   "wind": "SSE 5 mph",
    "isDaytime": false
   },
   {
@@ -14,22 +14,22 @@
    "temp": 72,
    "unit": "F",
    "short": "Sunny then Areas Of Blowing Dust",
-   "wind": "SE 10 to 30 mph",
+   "wind": "SSE 10 to 30 mph",
    "isDaytime": true
   },
   {
    "name": "Friday Night",
    "temp": 50,
    "unit": "F",
-   "short": "Areas Of Blowing Dust",
-   "wind": "S 15 to 30 mph",
+   "short": "Areas Of Blowing Dust then Patchy Blowing Dust",
+   "wind": "S 15 to 35 mph",
    "isDaytime": false
   },
   {
    "name": "Saturday",
-   "temp": 64,
+   "temp": 65,
    "unit": "F",
-   "short": "Mostly Sunny",
+   "short": "Chance Rain Showers then Mostly Sunny",
    "wind": "SW 10 to 20 mph",
    "isDaytime": true
   },
@@ -46,7 +46,7 @@
    "temp": 62,
    "unit": "F",
    "short": "Sunny",
-   "wind": "S 0 to 5 mph",
+   "wind": "S 5 to 10 mph",
    "isDaytime": true
   },
   {
@@ -54,12 +54,12 @@
    "temp": 42,
    "unit": "F",
    "short": "Partly Cloudy",
-   "wind": "SSE 0 to 5 mph",
+   "wind": "SSE 5 mph",
    "isDaytime": false
   },
   {
    "name": "Monday",
-   "temp": 62,
+   "temp": 63,
    "unit": "F",
    "short": "Mostly Sunny",
    "wind": "NNE 0 to 5 mph",
