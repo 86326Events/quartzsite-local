@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02T00:33-07:00",
+ "updated": "2027-01-02T03:10-07:00",
  "periods": [
   {
    "name": "Overnight",
    "temp": 49,
    "unit": "F",
-   "short": "Chance Rain Showers",
+   "short": "Slight Chance Rain Showers",
    "wind": "SSW 15 mph",
    "isDaytime": false
   },
