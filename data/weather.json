@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T18:37-07:00",
+ "updated": "2027-01-01T21:23-07:00",
  "periods": [
   {
    "name": "Tonight",
    "temp": 49,
    "unit": "F",
-   "short": "Areas Of Blowing Dust then Patchy Blowing Dust",
-   "wind": "S 15 to 35 mph",
+   "short": "Showers And Thunderstorms",
+   "wind": "S 15 to 30 mph",
    "isDaytime": false
   },
   {
