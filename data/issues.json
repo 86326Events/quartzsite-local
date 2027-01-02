@@ -1,5 +1,108 @@
 [
  {
+  "date": "2027-01-02",
+  "subject": "Quartzsite Local · Saturday, Jan 2",
+  "weather": "Today: 64°F, Mostly Sunny.",
+  "alerts": [],
+  "news": [
+   {
+    "title": "New Operating Hours Starting January 4, 2027",
+    "url": "https://www.ci.quartzsite.az.us/news_detail_T21_R80.php",
+    "source": "Town of Quartzsite",
+    "summary": ""
+   },
+   {
+    "title": "BLM announces public land closures for Parker 400",
+    "url": "https://www.havasunews.com/news/blm-announces-public-land-closures-for-parker-400/article_daed91b9-747f-43ac-ad43-95a1a48360c3.html",
+    "source": "Parker Pioneer",
+    "summary": "The Bureau of Land Management will temporarily close portions of public lands in La Paz County in January to accommodate the Parker 400, an off-road desert race with more than 50 years of history in the region."
+   },
+   {
+    "title": "Supervisors set schedule for fiscal year 2027-28 budget process",
+    "url": "https://www.havasunews.com/parker_pioneer/news/supervisors-set-schedule-for-fiscal-year-2027-28-budget-process/article_b904ba13-99d0-4f4b-8a25-d72c390fb185.html",
+    "source": "Parker Pioneer",
+    "summary": "La Paz County has already begun its budget process for the 2027-28 fiscal year that will start on July 1, 2027. They County Board of Supervisors approved budget priorities and a schedule for the process at their Dec. 21…"
+   },
+   {
+    "title": "Christmas decorations around Parker",
+    "url": "https://www.havasunews.com/parker_pioneer/news/christmas-decorations-around-parker/article_2cb87eca-8735-4915-bdc4-587a4663cb2b.html",
+    "source": "Parker Pioneer",
+    "summary": "One of the highlights of the Christmas season is decorating homes, businesses and offices. This includes many outdoor displays with colorful lights and figures. The Parker Pioneer presents a sampling of the Christmas…"
+   },
+   {
+    "title": "Food Bank Coalition recognizes Rose Acre Farms",
+    "url": "https://www.havasunews.com/parker_pioneer/news/food-bank-coalition-recognizes-rose-acre-farms/article_37d91a6d-4c2b-4620-90d6-22aec7481b62.html",
+    "source": "Parker Pioneer",
+    "summary": "The La Paz County Food Bank Coalition made a presentation at the County Board of Supervisors’ meeting Dec. 21. They presented a certificate of appreciation to Rose Acre Farms for what they described as “their kindness…"
+   },
+   {
+    "title": "Supervisors set priorities for county’s 2027-28 budget",
+    "url": "https://www.havasunews.com/parker_pioneer/news/supervisors-set-priorities-for-county-s-2027-28-budget/article_2a2e42ad-09a2-4c0e-89f5-2f4315640f0f.html",
+    "source": "Parker Pioneer",
+    "summary": "The La Paz County Board of Supervisors set their budget priorities for the 2027-28 fiscal year at their meeting Dec. 21. These priorities are meant to serve as a guide through the process of creating the budget for the…"
+   }
+  ],
+  "events": [
+   {
+    "title": "Tyson Wells Market Centre Swap Meet",
+    "date": "2026-10-01",
+    "time": "9:00 AM – 5:00 PM",
+    "location": "121 W. Kuehn St",
+    "url": "https://tysonwells.com/"
+   },
+   {
+    "title": "Desert Gardens International Rock, Gem & Mineral Show",
+    "date": "2027-01-01",
+    "time": "9:00 AM – 5:00 PM",
+    "location": "1055 Kuehn St",
+    "url": "https://www.desertusa.com/dusablog/quartzsite-az/"
+   },
+   {
+    "title": "Tyson Wells Rock & Gem Show",
+    "date": "2027-01-01",
+    "time": "9:00 AM – 5:00 PM",
+    "location": "100 W. Kuehn St",
+    "url": "https://tysonwells.com/"
+   },
+   {
+    "title": "Prospectors' Panorama",
+    "date": "2027-01-02",
+    "time": "",
+    "location": "35 W. Kuehn St",
+    "url": "https://www.desertusa.com/dusablog/quartzsite-az/"
+   },
+   {
+    "title": "QIA Craft Fair and Swap Meet",
+    "date": "2027-01-02",
+    "time": "",
+    "location": "QIA, 235 E Ironwood St",
+    "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806"
+   },
+   {
+    "title": "Women's Rubber Tramp Rendezvous",
+    "date": "2027-01-06",
+    "time": "",
+    "location": "Confirm the location with the organizer",
+    "url": "https://www.desertusa.com/dusablog/quartzsite-az/"
+   },
+   {
+    "title": "Camelpalooza historical presentations and fireside chat",
+    "date": "2027-01-08",
+    "time": "",
+    "location": "Confirm time and place with the chamber, 928-927-5200",
+    "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806"
+   },
+   {
+    "title": "Camelpalooza",
+    "date": "2027-01-09",
+    "time": "",
+    "location": "Confirm time and place with the chamber, 928-927-5200",
+    "url": "https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806"
+   }
+  ],
+  "markdown": "Good morning, Quartzsite. Here is what is happening for Saturday, January 2.\n\n**Weather.** Today: 64°F, Mostly Sunny.\n\n## In the news\n- [New Operating Hours Starting January 4, 2027](https://www.ci.quartzsite.az.us/news_detail_T21_R80.php) (Town of Quartzsite)\n- [BLM announces public land closures for Parker 400](https://www.havasunews.com/news/blm-announces-public-land-closures-for-parker-400/article_daed91b9-747f-43ac-ad43-95a1a48360c3.html) (Parker Pioneer)\n- [Supervisors set schedule for fiscal year 2027-28 budget process](https://www.havasunews.com/parker_pioneer/news/supervisors-set-schedule-for-fiscal-year-2027-28-budget-process/article_b904ba13-99d0-4f4b-8a25-d72c390fb185.html) (Parker Pioneer)\n- [Christmas decorations around Parker](https://www.havasunews.com/parker_pioneer/news/christmas-decorations-around-parker/article_2cb87eca-8735-4915-bdc4-587a4663cb2b.html) (Parker Pioneer)\n- [Food Bank Coalition recognizes Rose Acre Farms](https://www.havasunews.com/parker_pioneer/news/food-bank-coalition-recognizes-rose-acre-farms/article_37d91a6d-4c2b-4620-90d6-22aec7481b62.html) (Parker Pioneer)\n- [Supervisors set priorities for county’s 2027-28 budget](https://www.havasunews.com/parker_pioneer/news/supervisors-set-priorities-for-county-s-2027-28-budget/article_2a2e42ad-09a2-4c0e-89f5-2f4315640f0f.html) (Parker Pioneer)\n\n## This week\n- **Thu Oct 1** [Tyson Wells Market Centre Swap Meet](https://tysonwells.com/) · 9:00 AM – 5:00 PM · 121 W. Kuehn St\n- **Fri Jan 1** [Desert Gardens International Rock, Gem & Mineral Show](https://www.desertusa.com/dusablog/quartzsite-az/) · 9:00 AM – 5:00 PM · 1055 Kuehn St\n- **Fri Jan 1** [Tyson Wells Rock & Gem Show](https://tysonwells.com/) · 9:00 AM – 5:00 PM · 100 W. Kuehn St\n- **Sat Jan 2** [Prospectors' Panorama](https://www.desertusa.com/dusablog/quartzsite-az/) · 35 W. Kuehn St\n- **Sat Jan 2** [QIA Craft Fair and Swap Meet](https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806) · QIA, 235 E Ironwood St\n- **Wed Jan 6** [Women's Rubber Tramp Rendezvous](https://www.desertusa.com/dusablog/quartzsite-az/) · Confirm the location with the organizer\n- **Fri Jan 8** [Camelpalooza historical presentations and fireside chat](https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806) · Confirm time and place with the chamber, 928-927-5200\n- **Sat Jan 9** [Camelpalooza](https://www.qzcoc.org/content.aspx?page_id=22&club_id=910698&module_id=804806) · Confirm time and place with the chamber, 928-927-5200\n\nKnow of an event or a business we are missing? Submit it on the site and it will show up in the next issue."
+ },
+ {
   "date": "2027-01-01",
   "subject": "Quartzsite Local · Friday, Jan 1",
   "weather": "New Year's Day: 72°F, Sunny then Areas Of Blowing Dust.",
